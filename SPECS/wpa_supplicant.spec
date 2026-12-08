@@ -9,7 +9,7 @@ Summary: WPA/WPA2/IEEE 802.1X Supplicant
 Name: wpa_supplicant
 Epoch: 1
 Version: 2.11
-Release: 5%{?dist}
+Release: 5%{?dist}.1
 License: BSD-3-Clause
 Source0: http://w1.fi/releases/%{name}-%{version}.tar.gz
 Source1: wpa_supplicant.conf
@@ -35,6 +35,10 @@ Patch5: wpa_supplicant-Revert-Mark-authorization-completed-on-driver-indica.patc
 Patch6: wpa_supplicant-OpenSSL-Use-pkcs11-provider-when-OPENSSL_NO_ENGINE-i.patch
 # de-clutter syslog from CTRL-EVENT-SIGNAL-CHANGE messages
 Patch7: wpa_supplicant-Send-signal-change-as-debug-msg.patch
+# https://issues.redhat.com/browse/RHEL-258986
+# https://w1.fi/security/2026-2/missing-network-context-validation-for-pmksa-caching.txt
+# https://git.w1.fi/cgit/hostap/commit/?id=de5e73a03c34d83568afb3183b2b28c8d7641a30
+Patch8: wpa_supplicant-2.11-CVE-2026-78807.patch
 
 URL: http://w1.fi/wpa_supplicant/
 
@@ -197,6 +201,9 @@ chmod -R 0644 wpa_supplicant/examples/*.py
 
 
 %changelog
+* Mon Nov 16 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1:2.11-5.1
+- CVE-2026-78807 wpa_supplicant: wpa_supplicant: Security bypass via missing PMKSA validation (RHEL-258986)
+
 * Thu Oct  9 2025 Davide Caratti <dcaratti@redhat.com> - 1:2.11-5
 - Re-enable CONFIG_IEEE80211R (RHEL-107173)
 
